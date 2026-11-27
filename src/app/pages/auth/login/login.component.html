@@ -1,0 +1,38 @@
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <h1>Student Login</h1>
+      <p>Sign in with your campus email to report or claim items.</p>
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Campus Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="student@college.edu" />
+        <div class="form-error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          Please enter a valid email address.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Enter your password" />
+        <div class="form-error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password must be at least 6 characters.
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span>New student? <a routerLink="/register">Create an account</a></span>
+      <span><a routerLink="/admin/login">Admin Login</a></span>
+    </div>
+  </div>
+</div>

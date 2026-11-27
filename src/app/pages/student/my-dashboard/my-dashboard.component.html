@@ -1,0 +1,102 @@
+<div class="page-header">
+  <div>
+    <h1>My Reports &amp; Claims</h1>
+    <p>Manage your lost/found item reports and track your submitted claims.</p>
+  </div>
+  <a routerLink="/items/new" class="btn btn-accent">+ New Report</a>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+<div *ngIf="actionMessage" class="alert alert-success">{{ actionMessage }}</div>
+
+<section class="dashboard-section">
+  <h2>My Item Reports</h2>
+
+  <div *ngIf="isLoadingItems" class="loading-text">Loading your reports...</div>
+  <div *ngIf="!isLoadingItems && myItems.length === 0" class="empty-state">
+    You have not reported any items yet.
+  </div>
+
+  <div *ngIf="!isLoadingItems && myItems.length > 0" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of myItems">
+          <td>
+            <a [routerLink]="['/items', item.id]" class="item-link">{{ item.title }}</a>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
+              {{ item.type }}
+            </span>
+          </td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.location }}</td>
+          <td>
+            <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+              {{ item.status }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <a *ngIf="item.status === 'OPEN'" [routerLink]="['/items', item.id, 'edit']" class="btn btn-outline btn-sm">
+              Edit
+            </a>
+            <button
+              *ngIf="item.status === 'OPEN'"
+              type="button"
+              class="btn btn-danger btn-sm"
+              (click)="closeReport(item)">
+              Close
+            </button>
+            <span *ngIf="item.status === 'CLOSED'" class="closed-label">Closed</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="dashboard-section">
+  <h2>My Submitted Claims</h2>
+
+  <div *ngIf="isLoadingClaims" class="loading-text">Loading your claims...</div>
+  <div *ngIf="!isLoadingClaims && myClaims.length === 0" class="empty-state">
+    You have not submitted any claims yet.
+  </div>
+
+  <div *ngIf="!isLoadingClaims && myClaims.length > 0" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Claim Description</th>
+          <th>Submitted On</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let claim of myClaims">
+          <td>
+            <a [routerLink]="['/items', claim.itemId]" class="item-link">{{ claim.itemTitle }}</a>
+          </td>
+          <td>{{ claim.description }}</td>
+          <td>{{ claim.createdAt | date: 'mediumDate' }}</td>
+          <td>
+            <span class="badge" [ngClass]="claimBadgeClass(claim.status)">
+              {{ claim.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

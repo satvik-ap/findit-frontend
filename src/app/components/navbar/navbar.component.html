@@ -1,0 +1,60 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/items" class="brand" (click)="closeMenu()">
+      <span class="brand-icon">F</span>
+      <div class="brand-text">
+        <span class="brand-title">FindIt</span>
+        <span class="brand-sub">Campus Lost &amp; Found</span>
+      </div>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()">
+      &#9776;
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/items" routerLinkActive="active" (click)="closeMenu()">Browse Items</a>
+
+      <ng-container *ngIf="authService.currentUser$ | async as user; else guestLinks">
+        <a
+          *ngIf="authService.isStudent()"
+          routerLink="/items/new"
+          routerLinkActive="active"
+          (click)="closeMenu()">
+          Report Item
+        </a>
+        <a
+          *ngIf="authService.isStudent()"
+          routerLink="/my-dashboard"
+          routerLinkActive="active"
+          (click)="closeMenu()">
+          My Reports &amp; Claims
+        </a>
+        <a
+          *ngIf="authService.isAdmin()"
+          routerLink="/admin"
+          routerLinkActive="active"
+          (click)="closeMenu()">
+          Admin Dashboard
+        </a>
+
+        <div class="user-section">
+          <span class="user-badge">{{ user.name }} ({{ user.role }})</span>
+          <button type="button" class="btn btn-sm btn-logout" (click)="logout()">
+            Logout
+          </button>
+        </div>
+      </ng-container>
+
+      <ng-template #guestLinks>
+        <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">Student Login</a>
+        <a routerLink="/register" routerLinkActive="active" (click)="closeMenu()">Register</a>
+        <a routerLink="/admin/login" routerLinkActive="active" (click)="closeMenu()">Admin</a>
+      </ng-template>
+    </nav>
+  </div>
+</header>

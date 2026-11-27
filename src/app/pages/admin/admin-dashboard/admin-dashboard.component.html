@@ -1,0 +1,126 @@
+<div class="page-header">
+  <div>
+    <h1>Administrator Dashboard</h1>
+    <p>Review all campus item reports and approve or reject submitted claims.</p>
+  </div>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+<div *ngIf="actionMessage" class="alert alert-success">{{ actionMessage }}</div>
+
+<div class="tabs">
+  <button
+    type="button"
+    class="tab-btn"
+    [class.active]="activeTab === 'claims'"
+    (click)="activeTab = 'claims'">
+    Submitted Claims ({{ claims.length }})
+  </button>
+  <button
+    type="button"
+    class="tab-btn"
+    [class.active]="activeTab === 'items'"
+    (click)="activeTab = 'items'">
+    All Item Reports ({{ items.length }})
+  </button>
+</div>
+
+<!-- Claims Tab -->
+<section *ngIf="activeTab === 'claims'">
+  <div *ngIf="isLoadingClaims" class="loading-text">Loading submitted claims...</div>
+  <div *ngIf="!isLoadingClaims && claims.length === 0" class="empty-state">
+    No claims have been submitted yet.
+  </div>
+
+  <div *ngIf="!isLoadingClaims && claims.length > 0" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Claimant</th>
+          <th>Description &amp; Proof</th>
+          <th>Submitted</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let claim of claims">
+          <td>
+            <a [routerLink]="['/items', claim.itemId]" class="item-link">{{ claim.itemTitle }}</a>
+          </td>
+          <td>
+            <div>{{ claim.claimantName }}</div>
+            <small *ngIf="claim.claimantEmail" class="muted">{{ claim.claimantEmail }}</small>
+          </td>
+          <td>
+            <div>{{ claim.description }}</div>
+            <small *ngIf="claim.proofDetails" class="muted">Proof: {{ claim.proofDetails }}</small>
+          </td>
+          <td>{{ claim.createdAt | date: 'mediumDate' }}</td>
+          <td>
+            <span class="badge" [ngClass]="claimBadgeClass(claim.status)">
+              {{ claim.status }}
+            </span>
+          </td>
+          <td>
+            <div *ngIf="claim.status === 'PENDING'" class="action-buttons">
+              <button type="button" class="btn btn-success btn-sm" (click)="approveClaim(claim)">
+                Approve
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" (click)="rejectClaim(claim)">
+                Reject
+              </button>
+            </div>
+            <span *ngIf="claim.status !== 'PENDING'" class="muted">Reviewed</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Items Tab -->
+<section *ngIf="activeTab === 'items'">
+  <div *ngIf="isLoadingItems" class="loading-text">Loading item reports...</div>
+  <div *ngIf="!isLoadingItems && items.length === 0" class="empty-state">
+    No item reports found.
+  </div>
+
+  <div *ngIf="!isLoadingItems && items.length > 0" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Location</th>
+          <th>Reporter</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>
+            <a [routerLink]="['/items', item.id]" class="item-link">{{ item.title }}</a>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
+              {{ item.type }}
+            </span>
+          </td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.location }}</td>
+          <td>{{ item.reporterName }}</td>
+          <td>{{ item.dateReported | date: 'mediumDate' }}</td>
+          <td>
+            <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+              {{ item.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

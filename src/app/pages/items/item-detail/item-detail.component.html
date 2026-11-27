@@ -1,0 +1,96 @@
+<div class="detail-nav">
+  <a routerLink="/items" class="btn btn-outline btn-sm">&larr; Back to All Items</a>
+</div>
+
+<div *ngIf="isLoading" class="loading-text">Loading item details...</div>
+<div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+<div *ngIf="actionMessage" class="alert alert-success">{{ actionMessage }}</div>
+
+<div *ngIf="!isLoading && item" class="detail-layout">
+  <section class="card detail-card">
+    <div class="detail-badges">
+      <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
+        {{ item.type }}
+      </span>
+      <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+        {{ item.status }}
+      </span>
+    </div>
+
+    <h1>{{ item.title }}</h1>
+    <p class="detail-desc">{{ item.description }}</p>
+
+    <dl class="detail-meta">
+      <div>
+        <dt>Category</dt>
+        <dd>{{ item.category }}</dd>
+      </div>
+      <div>
+        <dt>Campus Location</dt>
+        <dd>{{ item.location }}</dd>
+      </div>
+      <div>
+        <dt>Date Reported</dt>
+        <dd>{{ item.dateReported | date: 'mediumDate' }}</dd>
+      </div>
+      <div>
+        <dt>Reported By</dt>
+        <dd>{{ item.reporterName }}</dd>
+      </div>
+      <div *ngIf="item.contactInfo">
+        <dt>Contact Info</dt>
+        <dd>{{ item.contactInfo }}</dd>
+      </div>
+    </dl>
+
+    <div *ngIf="isOwner && item.status === 'OPEN'" class="owner-actions">
+      <a [routerLink]="['/items', item.id, 'edit']" class="btn btn-primary">Edit Report</a>
+      <button type="button" class="btn btn-danger" [disabled]="isClosing" (click)="closeReport()">
+        {{ isClosing ? 'Closing...' : 'Close Report' }}
+      </button>
+    </div>
+  </section>
+
+  <section *ngIf="canSubmitClaim" class="card claim-card">
+    <h2>Submit a Claim</h2>
+    <p class="claim-hint">
+      Provide identifying details to verify that this found item belongs to you.
+    </p>
+
+    <div *ngIf="claimError" class="alert alert-error">{{ claimError }}</div>
+
+    <form [formGroup]="claimForm" (ngSubmit)="submitClaim()">
+      <div class="form-group">
+        <label for="claim-desc">Why do you believe this item is yours?</label>
+        <textarea
+          id="claim-desc"
+          formControlName="description"
+          placeholder="Describe unique marks, contents, or when/where you lost it..."></textarea>
+        <div
+          class="form-error"
+          *ngIf="claimForm.get('description')?.touched && claimForm.get('description')?.invalid">
+          Please enter at least 10 characters describing your claim.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="proof">Additional Proof Details (Optional)</label>
+        <input
+          id="proof"
+          type="text"
+          formControlName="proofDetails"
+          placeholder="e.g., Serial number, sticker, keychain description" />
+      </div>
+
+      <button type="submit" class="btn btn-accent" [disabled]="isSubmittingClaim">
+        {{ isSubmittingClaim ? 'Submitting...' : 'Submit Claim' }}
+      </button>
+    </form>
+  </section>
+
+  <section *ngIf="!authService.isLoggedIn() && item.type === 'FOUND' && item.status === 'OPEN'" class="card">
+    <p class="login-prompt">
+      Is this your item? <a routerLink="/login">Login as a student</a> to submit a claim.
+    </p>
+  </section>
+</div>

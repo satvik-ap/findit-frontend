@@ -1,0 +1,78 @@
+<div class="page-header">
+  <div>
+    <h1>Campus Lost &amp; Found Items</h1>
+    <p>Search reported items across campus or filter by type and category.</p>
+  </div>
+  <a *ngIf="authService.isStudent()" routerLink="/items/new" class="btn btn-accent">
+    + Report Lost / Found Item
+  </a>
+</div>
+
+<div class="card filter-bar">
+  <form class="filter-form" (ngSubmit)="loadItems()">
+    <div class="filter-field search-field">
+      <label for="search">Search</label>
+      <input
+        id="search"
+        type="text"
+        name="search"
+        [(ngModel)]="searchQuery"
+        placeholder="Search by title, description, or location..." />
+    </div>
+
+    <div class="filter-field">
+      <label for="type">Type</label>
+      <select id="type" name="type" [(ngModel)]="selectedType" (change)="loadItems()">
+        <option value="">All Types</option>
+        <option value="LOST">Lost</option>
+        <option value="FOUND">Found</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="category">Category</label>
+      <select id="category" name="category" [(ngModel)]="selectedCategory" (change)="loadItems()">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Search</button>
+      <button type="button" class="btn btn-outline" (click)="resetFilters()">Reset</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+<div *ngIf="isLoading" class="loading-text">Loading items...</div>
+
+<div *ngIf="!isLoading && !errorMessage && items.length === 0" class="empty-state">
+  No items match your current search or filters.
+</div>
+
+<div *ngIf="!isLoading && items.length > 0" class="items-grid">
+  <article *ngFor="let item of items" class="card item-card">
+    <div class="item-card-top">
+      <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
+        {{ item.type }}
+      </span>
+      <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+        {{ item.status }}
+      </span>
+    </div>
+
+    <h2 class="item-title">{{ item.title }}</h2>
+    <p class="item-desc">{{ item.description }}</p>
+
+    <div class="item-meta">
+      <span><strong>Category:</strong> {{ item.category }}</span>
+      <span><strong>Location:</strong> {{ item.location }}</span>
+      <span><strong>Date:</strong> {{ item.dateReported | date: 'mediumDate' }}</span>
+    </div>
+
+    <div class="item-card-footer">
+      <a [routerLink]="['/items', item.id]" class="btn btn-outline btn-sm">View Details</a>
+    </div>
+  </article>
+</div>

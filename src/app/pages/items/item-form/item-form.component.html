@@ -1,0 +1,82 @@
+<div class="form-wrapper">
+  <div class="card form-card">
+    <div class="page-header">
+      <div>
+        <h1>{{ isEditMode ? 'Edit Item Report' : 'Report Lost or Found Item' }}</h1>
+        <p>{{ isEditMode ? 'Update the details of your report.' : 'Provide clear details to help reunite items on campus.' }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+    <div *ngIf="isLoading" class="loading-text">Loading report...</div>
+
+    <form *ngIf="!isLoading" [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="type">Report Type</label>
+          <select id="type" formControlName="type">
+            <option value="LOST">Lost Item</option>
+            <option value="FOUND">Found Item</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" formControlName="category">
+            <option value="" disabled>Select category</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+          <div class="form-error" *ngIf="itemForm.get('category')?.touched && itemForm.get('category')?.invalid">
+            Please select a category.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="title">Item Title</label>
+        <input id="title" type="text" formControlName="title" placeholder="e.g., Blue Hydro Flask Water Bottle" />
+        <div class="form-error" *ngIf="itemForm.get('title')?.touched && itemForm.get('title')?.invalid">
+          Title must be at least 3 characters.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="location">Campus Location</label>
+          <input id="location" type="text" formControlName="location" placeholder="e.g., Main Library 2nd Floor" />
+          <div class="form-error" *ngIf="itemForm.get('location')?.touched && itemForm.get('location')?.invalid">
+            Location is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dateReported">Date Lost / Found</label>
+          <input id="dateReported" type="date" formControlName="dateReported" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Color, brand, distinguishing marks, or circumstances..."></textarea>
+        <div class="form-error" *ngIf="itemForm.get('description')?.touched && itemForm.get('description')?.invalid">
+          Please provide a description (at least 10 characters).
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="contactInfo">Contact Info (Optional)</label>
+        <input id="contactInfo" type="text" formControlName="contactInfo" placeholder="Phone or preferred campus contact" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Submit Report') }}
+        </button>
+        <a routerLink="/items" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
