@@ -24,13 +24,13 @@ export class ClaimService {
     return this.api.get<Claim[]>('/admin/claims');
   }
 
-  /** Admin: Approve a claim: PATCH /api/admin/claims/:id/approve */
+  /** Admin: Approve a claim: PUT /api/admin/claims/:id  body: {status:"Approved"} */
   approveClaim(claimId: number): Observable<Claim> {
-    return this.api.patch<Claim>(`/admin/claims/${claimId}/approve`);
+    return this.api.put<Claim>(`/admin/claims/${claimId}`, { status: 'Approved' });
   }
 
-  /** Admin: Reject a claim: PATCH /api/admin/claims/:id/reject */
+  /** Admin: Reject a claim: PUT /api/admin/claims/:id  body: {status:"Rejected"} */
   rejectClaim(claimId: number): Observable<Claim> {
-    return this.api.patch<Claim>(`/admin/claims/${claimId}/reject`);
+    return this.api.put<Claim>(`/admin/claims/${claimId}`, { status: 'Rejected' });
   }
 }

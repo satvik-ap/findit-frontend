@@ -50,21 +50,19 @@
             <a [routerLink]="['/items', claim.itemId]" class="item-link">{{ claim.itemTitle }}</a>
           </td>
           <td>
-            <div>{{ claim.claimantName }}</div>
-            <small *ngIf="claim.claimantEmail" class="muted">{{ claim.claimantEmail }}</small>
+            <div>{{ claim.userName }}</div>
           </td>
           <td>
-            <div>{{ claim.description }}</div>
-            <small *ngIf="claim.proofDetails" class="muted">Proof: {{ claim.proofDetails }}</small>
+            <div>{{ claim.message }}</div>
           </td>
-          <td>{{ claim.createdAt | date: 'mediumDate' }}</td>
+          <td>{{ claim.claimDate | date: 'mediumDate' }}</td>
           <td>
-            <span class="badge" [ngClass]="claimBadgeClass(claim.status)">
-              {{ claim.status }}
+            <span class="badge" [ngClass]="claimBadgeClass(claim.claimStatus)">
+              {{ claim.claimStatus }}
             </span>
           </td>
           <td>
-            <div *ngIf="claim.status === 'PENDING'" class="action-buttons">
+            <div *ngIf="claim.claimStatus === 'Pending'" class="action-buttons">
               <button type="button" class="btn btn-success btn-sm" (click)="approveClaim(claim)">
                 Approve
               </button>
@@ -72,7 +70,7 @@
                 Reject
               </button>
             </div>
-            <span *ngIf="claim.status !== 'PENDING'" class="muted">Reviewed</span>
+            <span *ngIf="claim.claimStatus !== 'Pending'" class="muted">Reviewed</span>
           </td>
         </tr>
       </tbody>
@@ -103,19 +101,19 @@
       <tbody>
         <tr *ngFor="let item of items">
           <td>
-            <a [routerLink]="['/items', item.id]" class="item-link">{{ item.title }}</a>
+            <a [routerLink]="['/items', item.itemId]" class="item-link">{{ item.title }}</a>
           </td>
           <td>
-            <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
-              {{ item.type }}
+            <span class="badge" [ngClass]="item.itemType === 'Lost' ? 'badge-lost' : 'badge-found'">
+              {{ item.itemType }}
             </span>
           </td>
           <td>{{ item.category }}</td>
-          <td>{{ item.location }}</td>
-          <td>{{ item.reporterName }}</td>
-          <td>{{ item.dateReported | date: 'mediumDate' }}</td>
+          <td>—</td>
+          <td>{{ item.userName }}</td>
+          <td>{{ item.date | date: 'mediumDate' }}</td>
           <td>
-            <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+            <span class="badge" [ngClass]="item.status === 'Active' ? 'badge-open' : 'badge-closed'">
               {{ item.status }}
             </span>
           </td>

@@ -61,9 +61,9 @@ export class MyDashboardComponent implements OnInit {
 
   closeReport(item: Item): void {
     this.actionMessage = '';
-    this.itemService.closeItem(item.id).subscribe({
-      next: (updated) => {
-        item.status = updated.status;
+    this.itemService.closeItem(item.itemId).subscribe({
+      next: () => {
+        this.loadMyItems(); // Reload list after deletion
         this.actionMessage = `Report "${item.title}" has been closed.`;
       },
       error: () => {
@@ -72,9 +72,9 @@ export class MyDashboardComponent implements OnInit {
     });
   }
 
-  claimBadgeClass(status: Claim['status']): string {
-    if (status === 'APPROVED') return 'badge-approved';
-    if (status === 'REJECTED') return 'badge-rejected';
+  claimBadgeClass(status: Claim['claimStatus']): string {
+    if (status === 'Approved') return 'badge-approved';
+    if (status === 'Rejected') return 'badge-rejected';
     return 'badge-pending';
   }
 }

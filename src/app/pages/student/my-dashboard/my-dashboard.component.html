@@ -32,32 +32,32 @@
       <tbody>
         <tr *ngFor="let item of myItems">
           <td>
-            <a [routerLink]="['/items', item.id]" class="item-link">{{ item.title }}</a>
+            <a [routerLink]="['/items', item.itemId]" class="item-link">{{ item.title }}</a>
           </td>
           <td>
-            <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
-              {{ item.type }}
+            <span class="badge" [ngClass]="item.itemType === 'Lost' ? 'badge-lost' : 'badge-found'">
+              {{ item.itemType }}
             </span>
           </td>
           <td>{{ item.category }}</td>
-          <td>{{ item.location }}</td>
+          <td>{{ item.date }}</td>
           <td>
-            <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+            <span class="badge" [ngClass]="item.status === 'Active' ? 'badge-open' : 'badge-closed'">
               {{ item.status }}
             </span>
           </td>
           <td class="actions-cell">
-            <a *ngIf="item.status === 'OPEN'" [routerLink]="['/items', item.id, 'edit']" class="btn btn-outline btn-sm">
+            <a *ngIf="item.status === 'Active'" [routerLink]="['/items', item.itemId, 'edit']" class="btn btn-outline btn-sm">
               Edit
             </a>
             <button
-              *ngIf="item.status === 'OPEN'"
+              *ngIf="item.status === 'Active'"
               type="button"
               class="btn btn-danger btn-sm"
               (click)="closeReport(item)">
               Close
             </button>
-            <span *ngIf="item.status === 'CLOSED'" class="closed-label">Closed</span>
+            <span *ngIf="item.status === 'Claimed'" class="closed-label">Claimed</span>
           </td>
         </tr>
       </tbody>
@@ -88,11 +88,11 @@
           <td>
             <a [routerLink]="['/items', claim.itemId]" class="item-link">{{ claim.itemTitle }}</a>
           </td>
-          <td>{{ claim.description }}</td>
-          <td>{{ claim.createdAt | date: 'mediumDate' }}</td>
+          <td>{{ claim.message }}</td>
+          <td>{{ claim.claimDate | date: 'mediumDate' }}</td>
           <td>
-            <span class="badge" [ngClass]="claimBadgeClass(claim.status)">
-              {{ claim.status }}
+            <span class="badge" [ngClass]="claimBadgeClass(claim.claimStatus)">
+              {{ claim.claimStatus }}
             </span>
           </td>
         </tr>

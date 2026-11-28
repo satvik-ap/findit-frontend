@@ -43,9 +43,9 @@ export class ItemService {
     return this.api.put<Item>(`/items/${id}`, payload);
   }
 
-  /** Close own item report: PATCH /api/items/:id/close */
-  closeItem(id: number): Observable<Item> {
-    return this.api.patch<Item>(`/items/${id}/close`);
+  /** Close (delete) own item report: DELETE /api/items/:id */
+  closeItem(id: number): Observable<any> {
+    return this.api.delete<any>(`/items/${id}`);
   }
 
   /** Admin: Get all item reports: GET /api/admin/items */

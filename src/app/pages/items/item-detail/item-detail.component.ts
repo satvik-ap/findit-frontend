@@ -50,15 +50,15 @@ export class ItemDetailComponent implements OnInit {
 
   get isOwner(): boolean {
     const user = this.authService.currentUser;
-    return !!user && !!this.item && user.userId === this.item.reporterId;
+    return !!user && !!this.item && user.userId === this.item.userId;
   }
 
   get canSubmitClaim(): boolean {
     return (
       this.authService.isStudent() &&
       !!this.item &&
-      this.item.type === 'FOUND' &&
-      this.item.status === 'OPEN' &&
+      this.item.itemType === 'Found' &&
+      this.item.status === 'Active' &&
       !this.isOwner
     );
   }
@@ -82,11 +82,12 @@ export class ItemDetailComponent implements OnInit {
     this.isClosing = true;
     this.actionMessage = '';
 
-    this.itemService.closeItem(this.item.id).subscribe({
-      next: (updated) => {
-        this.item = updated;
+    this.itemService.closeItem(this.item.itemId).subscribe({
+      next: () => {
         this.actionMessage = 'Item report has been closed.';
         this.isClosing = false;
+        // Navigate back after deletion
+        this.router.navigate(['/items']);
       },
       error: () => {
         this.errorMessage = 'Failed to close the item report.';
@@ -106,11 +107,14 @@ export class ItemDetailComponent implements OnInit {
     this.actionMessage = '';
 
     const { description, proofDetails } = this.claimForm.getRawValue();
+    // Combine description + optional proof into the single 'message' field the backend expects
+    const message = proofDetails
+      ? `${description!} | Proof: ${proofDetails}`
+      : description!;
     this.claimService
       .submitClaim({
-        itemId: this.item.id,
-        description: description!,
-        proofDetails: proofDetails || undefined
+        itemId: this.item.itemId,
+        message
       })
       .subscribe({
         next: () => {
@@ -119,7 +123,7 @@ export class ItemDetailComponent implements OnInit {
           this.isSubmittingClaim = false;
         },
         error: (err) => {
-          this.claimError = err?.error?.message || 'Could not submit claim. Please try again.';
+          this.claimError = err?.error?.error || err?.error?.message || 'Could not submit claim. Please try again.';
           this.isSubmittingClaim = false;
         }
       });

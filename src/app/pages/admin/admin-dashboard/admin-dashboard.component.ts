@@ -63,10 +63,11 @@ export class AdminDashboardComponent implements OnInit {
   approveClaim(claim: Claim): void {
     this.actionMessage = '';
     this.errorMessage = '';
-    this.claimService.approveClaim(claim.id).subscribe({
+    this.claimService.approveClaim(claim.claimId).subscribe({
       next: (updated) => {
-        claim.status = updated.status;
-        this.actionMessage = `Claim #${claim.id} for "${claim.itemTitle}" has been approved.`;
+        claim.claimStatus = updated.claimStatus;
+        this.actionMessage = `Claim #${claim.claimId} for "${claim.itemTitle}" has been approved.`;
+        this.loadItems();
       },
       error: () => {
         this.errorMessage = 'Failed to approve claim.';
@@ -77,10 +78,10 @@ export class AdminDashboardComponent implements OnInit {
   rejectClaim(claim: Claim): void {
     this.actionMessage = '';
     this.errorMessage = '';
-    this.claimService.rejectClaim(claim.id).subscribe({
+    this.claimService.rejectClaim(claim.claimId).subscribe({
       next: (updated) => {
-        claim.status = updated.status;
-        this.actionMessage = `Claim #${claim.id} for "${claim.itemTitle}" has been rejected.`;
+        claim.claimStatus = updated.claimStatus;
+        this.actionMessage = `Claim #${claim.claimId} for "${claim.itemTitle}" has been rejected.`;
       },
       error: () => {
         this.errorMessage = 'Failed to reject claim.';
@@ -88,9 +89,9 @@ export class AdminDashboardComponent implements OnInit {
     });
   }
 
-  claimBadgeClass(status: Claim['status']): string {
-    if (status === 'APPROVED') return 'badge-approved';
-    if (status === 'REJECTED') return 'badge-rejected';
+  claimBadgeClass(status: Claim['claimStatus']): string {
+    if (status === 'Approved') return 'badge-approved';
+    if (status === 'Rejected') return 'badge-rejected';
     return 'badge-pending';
   }
 }

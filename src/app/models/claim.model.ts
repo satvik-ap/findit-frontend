@@ -1,20 +1,18 @@
-export type ClaimStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+export type ClaimStatus = 'Pending' | 'Approved' | 'Rejected';
 
 export interface Claim {
-  id: number;
+  claimId: number;
   itemId: number;
-  itemTitle: string;
-  claimantId: number;
-  claimantName: string;
-  claimantEmail?: string;
-  description: string;
-  proofDetails?: string;
-  status: ClaimStatus;
-  createdAt: string;
+  itemTitle?: string;
+  userId: number;
+  userName?: string;
+  message: string;
+  claimStatus: ClaimStatus;
+  claimDate?: string;
 }
 
+/** Matches the backend ClaimRequest DTO: itemId + message */
 export interface CreateClaimRequest {
   itemId: number;
-  description: string;
-  proofDetails?: string;
+  message: string;    // backend field name: message
 }

@@ -9,10 +9,10 @@
 <div *ngIf="!isLoading && item" class="detail-layout">
   <section class="card detail-card">
     <div class="detail-badges">
-      <span class="badge" [ngClass]="item.type === 'LOST' ? 'badge-lost' : 'badge-found'">
-        {{ item.type }}
+      <span class="badge" [ngClass]="item.itemType === 'Lost' ? 'badge-lost' : 'badge-found'">
+        {{ item.itemType }}
       </span>
-      <span class="badge" [ngClass]="item.status === 'OPEN' ? 'badge-open' : 'badge-closed'">
+      <span class="badge" [ngClass]="item.status === 'Active' ? 'badge-open' : 'badge-closed'">
         {{ item.status }}
       </span>
     </div>
@@ -27,24 +27,21 @@
       </div>
       <div>
         <dt>Campus Location</dt>
-        <dd>{{ item.location }}</dd>
+        <dd>—</dd>
       </div>
       <div>
         <dt>Date Reported</dt>
-        <dd>{{ item.dateReported | date: 'mediumDate' }}</dd>
+        <dd>{{ item.date | date: 'mediumDate' }}</dd>
       </div>
       <div>
         <dt>Reported By</dt>
-        <dd>{{ item.reporterName }}</dd>
+        <dd>{{ item.userName }}</dd>
       </div>
-      <div *ngIf="item.contactInfo">
-        <dt>Contact Info</dt>
-        <dd>{{ item.contactInfo }}</dd>
-      </div>
+
     </dl>
 
-    <div *ngIf="isOwner && item.status === 'OPEN'" class="owner-actions">
-      <a [routerLink]="['/items', item.id, 'edit']" class="btn btn-primary">Edit Report</a>
+    <div *ngIf="isOwner && item.status === 'Active'" class="owner-actions">
+      <a [routerLink]="['/items', item.itemId, 'edit']" class="btn btn-primary">Edit Report</a>
       <button type="button" class="btn btn-danger" [disabled]="isClosing" (click)="closeReport()">
         {{ isClosing ? 'Closing...' : 'Close Report' }}
       </button>
@@ -88,7 +85,7 @@
     </form>
   </section>
 
-  <section *ngIf="!authService.isLoggedIn() && item.type === 'FOUND' && item.status === 'OPEN'" class="card">
+  <section *ngIf="!authService.isLoggedIn() && item.itemType === 'Found' && item.status === 'Active'" class="card">
     <p class="login-prompt">
       Is this your item? <a routerLink="/login">Login as a student</a> to submit a claim.
     </p>

@@ -1,5 +1,5 @@
-export type ItemType = 'LOST' | 'FOUND';
-export type ItemStatus = 'OPEN' | 'CLOSED';
+export type ItemType = 'Lost' | 'Found';
+export type ItemStatus = 'Active' | 'Claimed';
 
 export const ITEM_CATEGORIES = [
   'Electronics',
@@ -11,43 +11,40 @@ export const ITEM_CATEGORIES = [
   'Other'
 ] as const;
 
+/** Matches the backend ItemResponse DTO */
 export interface Item {
-  id: number;
+  itemId: number;
   title: string;
   description: string;
-  type: ItemType;
+  itemType: ItemType;
   category: string;
-  location: string;
-  dateReported: string;
+  date: string;         // backend field name: date
   status: ItemStatus;
-  contactInfo?: string;
-  reporterId: number;
-  reporterName: string;
-  createdAt?: string;
+  image?: string;
+  userId: number;
+  userName: string;
 }
 
+/** Matches the backend ItemRequest DTO */
 export interface CreateItemRequest {
   title: string;
   description: string;
-  type: ItemType;
+  itemType: ItemType;   // backend field name: itemType
   category: string;
-  location: string;
-  dateReported: string;
-  contactInfo?: string;
+  date: string;         // backend field name: date
 }
 
+/** Matches the backend ItemRequest DTO */
 export interface UpdateItemRequest {
   title: string;
   description: string;
-  type: ItemType;
+  itemType: ItemType;
   category: string;
-  location: string;
-  dateReported: string;
-  contactInfo?: string;
+  date: string;
 }
 
 export interface ItemFilterParams {
   search?: string;
-  type?: ItemType | '';
+  type?: string;
   category?: string;
 }

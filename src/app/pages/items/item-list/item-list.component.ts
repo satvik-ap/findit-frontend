@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ITEM_CATEGORIES, Item, ItemType } from '../../../models/item.model';
+import { ITEM_CATEGORIES, Item } from '../../../models/item.model';
 import { ItemService } from '../../../services/item.service';
 import { AuthService } from '../../../services/auth.service';
 
@@ -17,7 +17,7 @@ export class ItemListComponent implements OnInit {
   items: Item[] = [];
   categories = ITEM_CATEGORIES;
   searchQuery = '';
-  selectedType: ItemType | '' = '';
+  selectedType = '';
   selectedCategory = '';
   isLoading = false;
   errorMessage = '';

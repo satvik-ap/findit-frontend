@@ -22,12 +22,11 @@ export class ItemFormComponent implements OnInit {
 
   itemForm = this.fb.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
-    type: ['LOST' as ItemType, [Validators.required]],
+    itemType: ['Lost' as ItemType, [Validators.required]],
     category: ['', [Validators.required]],
     location: ['', [Validators.required]],
-    dateReported: [new Date().toISOString().substring(0, 10), [Validators.required]],
-    description: ['', [Validators.required, Validators.minLength(10)]],
-    contactInfo: ['']
+    date: [new Date().toISOString().substring(0, 10), [Validators.required]],
+    description: ['', [Validators.required, Validators.minLength(10)]]
   });
 
   constructor(
@@ -52,12 +51,10 @@ export class ItemFormComponent implements OnInit {
       next: (item) => {
         this.itemForm.patchValue({
           title: item.title,
-          type: item.type,
+          itemType: item.itemType,
           category: item.category,
-          location: item.location,
-          dateReported: item.dateReported?.substring(0, 10),
-          description: item.description,
-          contactInfo: item.contactInfo || ''
+          date: item.date?.substring(0, 10),
+          description: item.description
         });
         this.isLoading = false;
       },
@@ -80,12 +77,10 @@ export class ItemFormComponent implements OnInit {
 
     const payload = {
       title: raw.title!,
-      type: raw.type as ItemType,
+      itemType: raw.itemType as ItemType,
       category: raw.category!,
-      location: raw.location!,
-      dateReported: raw.dateReported!,
-      description: raw.description!,
-      contactInfo: raw.contactInfo || undefined
+      date: raw.date!,
+      description: raw.description!
     };
 
     const request$ =
@@ -95,10 +90,10 @@ export class ItemFormComponent implements OnInit {
 
     request$.subscribe({
       next: (saved) => {
-        this.router.navigate(['/items', saved.id]);
+        this.router.navigate(['/items', saved.itemId]);
       },
       error: (err) => {
-        this.errorMessage = err?.error?.message || 'Failed to save item report.';
+        this.errorMessage = err?.error?.error || err?.error?.message || 'Failed to save item report.';
         this.isSubmitting = false;
       }
     });
